@@ -208,3 +208,31 @@ function addIbrahim(){
   alert("হইছে! ইব্রাহিম পাশা - মোট 600 টাকা - মাসুদ তালিকায় দেখেন");
 }
 </script>
+<script>
+const U = "https://moshauzan-islami-jubo-songgo-default-rtdb.firebaseio.com/heaven.json";
+let last = localStorage.getItem("HEAVEN_V1") || "";
+async function syncPush(){
+  let d = localStorage.getItem("HEAVEN_V1") || "";
+  if(d && d !== last){
+    last = d;
+    try{ await fetch(U,{method:"PUT",body:JSON.stringify(d)}); }catch(e){}
+  }
+}
+async function syncPull(){
+  try{
+    let r = await fetch(U);
+    let j = await r.json();
+    if(!j) return;
+    let s = typeof j === "string" ? j : JSON.stringify(j);
+    if(s && s !== localStorage.getItem("HEAVEN_V1")){
+      localStorage.setItem("HEAVEN_V1", s);
+      localStorage.setItem("HEAVEN_BACKUP", s);
+      last = s;
+      location.reload();
+    }
+  }catch(e){}
+}
+setInterval(syncPush, 3000);
+setInterval(syncPull, 3000);
+syncPull();
+</script>
