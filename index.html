@@ -65,7 +65,7 @@ function doLogin(){var p=document.getElementById("loginPass").value.trim();if(p=
 function logout(){localStorage.removeItem("_ROLE");ROLE="";isAdmin=false;isDirector=false;document.body.classList.remove("viewer","director");document.getElementById("loginScreen").style.display="flex";document.getElementById("loginPass").value=""}
 function checkAdmin(){if(isAdmin||isDirector)return true;alert("শেয়ারহোল্ডার");return false}
 var firebaseConfig={apiKey:"AIzaSyAFZ85PVL7HkOswBIVUTJaIAFkWNsnMRAE",authDomain:"moshauzan-islami-jubo-songgo.firebaseapp.com",databaseURL:"https://moshauzan-islami-jubo-songgo-default-rtdb.firebaseio.com",projectId:"moshauzan-islami-jubo-songgo",storageBucket:"moshauzan-islami-jubo-songgo.firebasestorage.app",messagingSenderId:"1084297064431",appId:"1:1084297064431:web:f0b9aff31f23493f9d501a"};
-firebase.initializeApp(firebaseConfig);var dbRef=firebase.database().ref(".json");
+firebase.initializeApp(firebaseConfig);var dbRef=firebase.database().ref("heaven_fresh_v1");
 function toArr(x){if(!x)return[];if(Array.isArray(x))return x;return Object.values(x)}
 function telLink(m){if(!m)return"-";var c=String(m).replace(/[^0-9+]/g,"");return '<a class="telLink" href="tel:'+c+'">📞 '+m+'</a>'}
 function callBtn(m){if(!m)return"";var c=String(m).replace(/[^0-9+]/g,"");return '<a class="callBtn" href="tel:'+c+'">📞 কল</a>'}
